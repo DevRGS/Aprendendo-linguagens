@@ -118,7 +118,7 @@
     },
     {
       "id": "java.poo.q20", "type": "multiple", "difficulty": 2, "lesson": "abstratas-e-interfaces",
-      "prompt": "Uma classe **não abstrata** implementa uma interface, mas não implementa um dos métodos dela. O que acontece?",
+      "prompt": "Uma classe **não abstrata** implementa uma interface, mas não implementa um dos métodos abstratos dela. O que acontece?",
       "options": ["Erro de compilação", "Compila, e o método devolve `null`", "Compila, e o erro só aparece quando o método é chamado", "Compila, e o método fica sem fazer nada"], "answer": 0,
       "explanation": "Uma classe concreta precisa implementar todos os métodos abstratos que recebeu. O `javac` acusa algo como *Pato is not abstract and does not override abstract method nadar() in Nadador*."
     },
