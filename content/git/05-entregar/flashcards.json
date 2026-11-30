@@ -4,49 +4,49 @@
       "id": "git.entregar.f01",
       "lesson": "reverter-um-commit-publicado",
       "front": "Que cuidado tomar antes de usar HEAD como alvo?",
-      "back": "Conferir com git show que o commit atual contém a alteração pretendida."
+      "back": "Conferir com `git show` que o commit atual é mesmo o que contém a mudança que você quer desfazer."
     },
     {
       "id": "git.entregar.f02",
       "lesson": "reverter-um-commit-publicado",
       "front": "Como publicar normalmente a reversão em main?",
-      "back": "Enviar main com git push origin main."
+      "back": "Com `git push origin main`. Como a reversão é um commit novo, o envio é aceito sem força."
     },
     {
       "id": "git.entregar.f03",
       "lesson": "conferir-o-resultado",
       "front": "Por que buscar antes de conferir origin/main?",
-      "back": "Para atualizar a referência local com o estado anunciado no remoto."
+      "back": "Para atualizar o `origin/main` com o estado atual do remoto. Sem o fetch, você confere uma notícia antiga."
     },
     {
       "id": "git.entregar.f04",
       "lesson": "conferir-o-resultado",
       "front": "Como conferir se sobrou algum arquivo novo fora do índice?",
-      "back": "git status --short também lista arquivos desconhecidos não ignorados."
+      "back": "Com `git status --short`, que também lista arquivos novos não rastreados (`??`), desde que não estejam ignorados."
     },
     {
       "id": "git.entregar.f05",
       "lesson": "marcar-uma-versao",
       "front": "Como ler o guia selecionado pela marca?",
-      "back": "git show v1.0:README.md."
+      "back": "Com `git show v1.0:README.md`, que mostra o arquivo exatamente como estava na versão marcada."
     },
     {
       "id": "git.entregar.f06",
       "lesson": "marcar-uma-versao",
       "front": "Por que resolver uma tag anotada com ^{commit}?",
-      "back": "Para obter o commit apontado em vez do objeto da anotação."
+      "back": "Para obter o hash do commit para onde a tag aponta, e não o do objeto da tag anotada, que guarda autor e mensagem."
     },
     {
       "id": "git.entregar.f07",
       "lesson": "reproduzir-a-partir-de-clone-limpo",
       "front": "O que comprova um clone limpo na revisão de entrega?",
-      "back": "Que o remoto contém a versão e os arquivos necessários ao roteiro."
+      "back": "Que o remoto tem a versão marcada e todos os arquivos necessários: a entrega funciona para quem só tem acesso ao remoto e à tag."
     },
     {
       "id": "git.entregar.f08",
       "lesson": "reproduzir-a-partir-de-clone-limpo",
       "front": "Como começar a editar normalmente a partir de uma tag destacada?",
-      "back": "Crie uma branch com git switch -c nome."
+      "back": "Crie uma branch a partir dali com `git switch -c nome` e trabalhe nela normalmente."
     }
   ]
 }

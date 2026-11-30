@@ -12,7 +12,7 @@
         "A pasta de documentação"
       ],
       "answer": 1,
-      "explanation": "Git registra o endereço remoto com esse apelido por padrão."
+      "explanation": "Ao clonar, o Git guarda o endereço do repositório de origem com o apelido `origin`. Assim, você pode escrever `origin` em vez da URL nos comandos."
     },
     {
       "id": "git.colaborar.q02",
@@ -21,7 +21,7 @@
       "difficulty": 2,
       "prompt": "É possível clonar um repositório usando somente um caminho local.",
       "answer": true,
-      "explanation": "O transporte local serve aos exercícios de colaboração."
+      "explanation": "Verdadeiro. Um remoto pode ser uma pasta no próprio computador. É assim que o laboratório simula o time: `central.git` faz o papel do GitHub."
     },
     {
       "id": "git.colaborar.q03",
@@ -35,7 +35,7 @@
           "clone"
         ]
       ],
-      "explanation": "clone inicia o destino com histórico e referência à origem.",
+      "explanation": "`git clone origem destino` cria uma cópia completa do repositório, com todos os arquivos e todo o histórico, e cadastra a origem como `origin`.",
       "caseInsensitive": false
     },
     {
@@ -50,7 +50,7 @@
         "A origin bloqueia a leitura"
       ],
       "answer": 0,
-      "explanation": "Cada clone mantém seu estado local."
+      "explanation": "Cada clone é um repositório independente, com o seu próprio diretório de trabalho e índice. Uma edição num clone não aparece nos outros, nem no remoto."
     },
     {
       "id": "git.colaborar.q05",
@@ -64,7 +64,7 @@
         "A referência origin/main na cópia local"
       ],
       "answer": 2,
-      "explanation": "fetch traz objetos e atualiza referências de acompanhamento."
+      "explanation": "`git fetch origin` baixa os commits novos do remoto e atualiza o `origin/main` do seu clone. Ele não altera a sua branch `main` nem os arquivos da pasta."
     },
     {
       "id": "git.colaborar.q06",
@@ -73,7 +73,7 @@
       "difficulty": 2,
       "prompt": "Após fetch, main e origin/main podem apontar para commits diferentes.",
       "answer": true,
-      "explanation": "Buscar e integrar são operações separadas."
+      "explanation": "Verdadeiro. O fetch atualiza só o `origin/main`. A sua `main` só avança quando você integra, por exemplo com `git merge --ff-only origin/main`."
     },
     {
       "id": "git.colaborar.q07",
@@ -87,7 +87,7 @@
           "fetch"
         ]
       ],
-      "explanation": "fetch permite examinar as mudanças primeiro.",
+      "explanation": "`git fetch origin` busca as novidades sem integrá-las. Assim, você pode conferir o que chegou antes de decidir.",
       "caseInsensitive": false
     },
     {
@@ -102,7 +102,7 @@
         "git status --short"
       ],
       "answer": 1,
-      "explanation": "O diff compara as duas fotografias."
+      "explanation": "`git diff main origin/main -- README.md` mostra, linha por linha, o que muda da sua versão para a versão buscada do remoto. `git remote -v` só lista remotos, e `git status --short` só resume."
     },
     {
       "id": "git.colaborar.q09",
@@ -116,7 +116,7 @@
         "git fetch origin"
       ],
       "answer": 0,
-      "explanation": "push transfere objetos e atualiza a referência no destino."
+      "explanation": "`git push -u origin glossario` envia a branch ao remoto `origin` e, com o `-u`, liga a branch local à do remoto. `git switch` troca de branch, e `git fetch` busca."
     },
     {
       "id": "git.colaborar.q10",
@@ -125,7 +125,7 @@
       "difficulty": 2,
       "prompt": "Enviar glossario integra automaticamente a proposta em main.",
       "answer": false,
-      "explanation": "São referências diferentes e o push nomeou glossario."
+      "explanation": "Falso. O push enviou só a branch `glossario`. A `main` do remoto não muda; a proposta só chega a ela quando alguém a integra, normalmente depois de uma revisão."
     },
     {
       "id": "git.colaborar.q11",
@@ -139,7 +139,7 @@
           "-u"
         ]
       ],
-      "explanation": "Equivale a --set-upstream.",
+      "explanation": "`-u` (de *upstream*) é o mesmo que `--set-upstream`: configura o acompanhamento. Depois dele, `git push` e `git pull` sem argumentos já sabem para onde enviar e de onde buscar.",
       "caseInsensitive": false
     },
     {
@@ -154,7 +154,7 @@
         "git show origin/glossario:termos.txt"
       ],
       "answer": 2,
-      "explanation": "A referência de acompanhamento local aponta para a proposta."
+      "explanation": "Depois do fetch, o clone da colega tem `origin/glossario`. `git show origin/glossario:termos.txt` lê o arquivo dessa branch sem trocar de branch. Em `main`, o `termos.txt` não existe."
     },
     {
       "id": "git.colaborar.q13",
@@ -168,7 +168,7 @@
         "README.md"
       ],
       "answer": 1,
-      "explanation": "A base é a branch que receberia a integração."
+      "explanation": "A **base** é a branch que recebe a mudança: `main`. A branch que traz a mudança, `docs`, é a **compare**."
     },
     {
       "id": "git.colaborar.q14",
@@ -177,7 +177,7 @@
       "difficulty": 2,
       "prompt": "Outro commit enviado à mesma branch de origem pode atualizar o pull request aberto.",
       "answer": true,
-      "explanation": "O pull request acompanha a branch de comparação."
+      "explanation": "Verdadeiro. O pull request acompanha a branch de comparação. Novos commits enviados a ela aparecem no mesmo PR, que se atualiza sozinho."
     },
     {
       "id": "git.colaborar.q15",
@@ -191,7 +191,7 @@
           "docs"
         ]
       ],
-      "explanation": "O commit de correção foi registrado em docs.",
+      "explanation": "A branch **compare** é a que traz as mudanças: `docs`, onde estão os commits da proposta e da correção.",
       "caseInsensitive": false
     },
     {
@@ -206,7 +206,7 @@
         "Criar outra branch vazia"
       ],
       "answer": 0,
-      "explanation": "A revisão pediu uma informação dentro da instrução."
+      "explanation": "O comentário pedia o nome do arquivo. A evidência é o diff mostrando a instrução `Abra o arquivo README.md.`. Mudar o título do PR ou criar outra branch não responde à pergunta."
     }
   ]
 }

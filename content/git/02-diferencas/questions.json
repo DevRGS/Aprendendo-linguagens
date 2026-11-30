@@ -12,7 +12,7 @@
         "Diretório de trabalho e índice"
       ],
       "answer": 2,
-      "explanation": "Ele exibe alterações ainda fora do índice para arquivos rastreados."
+      "explanation": "Sem opções, o `git diff` compara o **diretório de trabalho** (o disco) com o **índice**. Ele mostra o que você editou e ainda não preparou. Para ver o que está preparado, use `git diff --cached`."
     },
     {
       "id": "git.diferencas.q02",
@@ -21,7 +21,7 @@
       "difficulty": 2,
       "prompt": "git show :README.md pode mostrar algo diferente de cat README.md.",
       "answer": true,
-      "explanation": "O primeiro lê o índice e o segundo lê o disco."
+      "explanation": "Verdadeiro. `git show :README.md` mostra a versão que está no **índice**; `cat README.md` mostra a versão do **disco**. Se você editou o arquivo depois do `git add`, as duas são diferentes."
     },
     {
       "id": "git.diferencas.q03",
@@ -36,7 +36,7 @@
           "--staged"
         ]
       ],
-      "explanation": "Ambas as opções consultam a alteração preparada.",
+      "explanation": "`git diff --cached` compara o índice com o último commit (HEAD): mostra o que vai entrar no próximo commit. `--staged` é um sinônimo e também é aceito.",
       "caseInsensitive": false
     },
     {
@@ -51,7 +51,7 @@
         "Somente B"
       ],
       "answer": 1,
-      "explanation": "O índice ainda termina no passo A."
+      "explanation": "O commit registra o índice. O passo A foi preparado com `git add`; o passo B foi escrito depois e ficou só no disco. Por isso, só o passo A entra no commit."
     },
     {
       "id": "git.diferencas.q05",
@@ -65,7 +65,7 @@
         "git show README.md"
       ],
       "answer": 0,
-      "explanation": "--staged altera o índice."
+      "explanation": "`git restore --staged README.md` tira o arquivo do índice e mantém a edição no disco. `git commit` registraria a mudança, e `git show` só exibe. Cuidado: `git restore` **sem** `--staged` descartaria a edição do disco."
     },
     {
       "id": "git.diferencas.q06",
@@ -74,7 +74,7 @@
       "difficulty": 2,
       "prompt": "Um resumo --stat exibe necessariamente o texto de cada linha adicionada.",
       "answer": false,
-      "explanation": "O resumo mostra arquivos e contagem. O patch mostra o texto."
+      "explanation": "Falso. O `--stat` mostra só os nomes dos arquivos e a quantidade de linhas acrescentadas e removidas. Para ler o texto de cada linha, use o diff completo, sem `--stat`."
     },
     {
       "id": "git.diferencas.q07",
@@ -88,7 +88,7 @@
           "--name-only"
         ]
       ],
-      "explanation": "Assim é possível prever a lista de arquivos da mudança.",
+      "explanation": "`--name-only` faz o diff mostrar só os nomes dos arquivos alterados, sem o conteúdo. Com `--cached`, lista os arquivos preparados.",
       "caseInsensitive": false
     },
     {
@@ -103,7 +103,7 @@
         "As edições ainda estão fora do índice"
       ],
       "answer": 2,
-      "explanation": "git diff sem --cached permite inspecionar as edições pendentes."
+      "explanation": "O `git diff --cached` só mostra o que está no índice. Se ele está vazio e o disco tem edições, elas ainda não foram preparadas. Veja-as com `git diff`, sem `--cached`, e prepare-as com `git add` se quiser incluí-las."
     },
     {
       "id": "git.diferencas.q09",
@@ -117,7 +117,7 @@
         "A primeira branch remota"
       ],
       "answer": 1,
-      "explanation": "~1 percorre um elo pelo primeiro pai."
+      "explanation": "`HEAD~1` é o commit **anterior** ao atual, isto é, o pai de HEAD. `HEAD~2` seria o pai do pai. O til nunca aponta para commits futuros."
     },
     {
       "id": "git.diferencas.q10",
@@ -126,7 +126,7 @@
       "difficulty": 2,
       "prompt": "Ler git show HEAD~1:README.md deixa o arquivo de trabalho na versão antiga.",
       "answer": false,
-      "explanation": "show imprime o conteúdo sem alterar a cópia."
+      "explanation": "Falso. `git show HEAD~1:README.md` só **exibe** o arquivo como era no commit anterior. O arquivo da pasta não muda."
     },
     {
       "id": "git.diferencas.q11",
@@ -140,7 +140,7 @@
           "log"
         ]
       ],
-      "explanation": "log percorre o histórico alcançável.",
+      "explanation": "`git log` lista os commits do mais novo para o mais antigo. `-2` limita aos dois últimos, e `--oneline` mostra cada um numa linha.",
       "caseInsensitive": false
     },
     {
@@ -155,7 +155,7 @@
         "git status -s"
       ],
       "answer": 0,
-      "explanation": "Os dois argumentos indicam as fotografias comparadas."
+      "explanation": "Com dois commits, `git diff A B` mostra o que mudou de `A` para `B`. `git diff --cached` compara o índice com HEAD, e `git status -s` só resume o estado dos arquivos."
     },
     {
       "id": "git.diferencas.q13",
@@ -169,7 +169,7 @@
         "*.log"
       ],
       "answer": 2,
-      "explanation": "O asterisco aceita diferentes nomes terminados em .log."
+      "explanation": "O `*` significa \"qualquer sequência de caracteres\". Assim, `*.log` alcança todo arquivo terminado em `.log`, como `relatorio.log` e `teste.log`."
     },
     {
       "id": "git.diferencas.q14",
@@ -178,7 +178,7 @@
       "difficulty": 2,
       "prompt": "Uma nova regra remove de commits passados arquivos que já estavam rastreados.",
       "answer": false,
-      "explanation": "O histórico continua contendo as fotografias registradas."
+      "explanation": "Falso. O `.gitignore` só afeta arquivos **não rastreados**. Arquivos que já entraram em commits continuam no histórico, e o Git continua acompanhando as mudanças deles."
     },
     {
       "id": "git.diferencas.q15",
@@ -192,7 +192,7 @@
           "check-ignore"
         ]
       ],
-      "explanation": "A opção -v inclui a origem do padrão.",
+      "explanation": "`git check-ignore -v arquivo` mostra qual regra ignora o arquivo: o arquivo de regras, a linha e o padrão. É útil para entender por que um arquivo some, ou não some, do status.",
       "caseInsensitive": false
     },
     {
@@ -207,7 +207,7 @@
         "Apagar arquivos de outras máquinas"
       ],
       "answer": 1,
-      "explanation": "Clones passam a receber as mesmas regras."
+      "explanation": "O `.gitignore` registrado no histórico vai junto com o projeto: todas as pessoas e todos os clones recebem as mesmas regras. Ele não envia os logs nem apaga arquivos de outras máquinas."
     }
   ]
 }

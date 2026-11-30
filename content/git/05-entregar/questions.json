@@ -12,7 +12,7 @@
         "git revert"
       ],
       "answer": 2,
-      "explanation": "revert cria outro commit com o efeito inverso quando aplicado com sucesso."
+      "explanation": "`git revert` cria um commit novo que desfaz o efeito do commit indicado. O commit original continua no histórico, e ninguém perde trabalho."
     },
     {
       "id": "git.entregar.q02",
@@ -21,7 +21,7 @@
       "difficulty": 2,
       "prompt": "Depois da reversão o commit problemático continua consultável.",
       "answer": true,
-      "explanation": "O histórico anterior continua alcançável."
+      "explanation": "Verdadeiro. O revert não apaga nada: o commit problemático continua no histórico, seguido do commit de reversão. Os dois aparecem no `git log`."
     },
     {
       "id": "git.entregar.q03",
@@ -35,7 +35,7 @@
           "revert"
         ]
       ],
-      "explanation": "--no-edit aceita a mensagem preparada automaticamente.",
+      "explanation": "`git revert --no-edit HEAD` reverte o commit atual e aceita a mensagem padrão, `Revert \"...\"`, sem abrir o editor.",
       "caseInsensitive": false
     },
     {
@@ -50,7 +50,7 @@
         "Nunca houve erro"
       ],
       "answer": 1,
-      "explanation": "Duas fotografias podem ter o mesmo arquivo e históricos distintos."
+      "explanation": "Diff vazio entre `HEAD~2` e `HEAD` significa que o **conteúdo** do guia é igual nas duas versões. Os commits são diferentes, e o erro existiu: ele só foi desfeito pela reversão."
     },
     {
       "id": "git.entregar.q05",
@@ -64,7 +64,7 @@
         "git status"
       ],
       "answer": 0,
-      "explanation": "A referência e o caminho nomeiam o arquivo desejado."
+      "explanation": "`git show origin/main:README.md` mostra o arquivo como está na última versão conhecida do remoto. `cat README.md` mostra o disco, e `git status` só resume."
     },
     {
       "id": "git.entregar.q06",
@@ -73,7 +73,7 @@
       "difficulty": 2,
       "prompt": "Um diff vazio entre dois commits prova que a cópia de trabalho está limpa.",
       "answer": false,
-      "explanation": "Alterações locais podem existir independentemente dos dois commits."
+      "explanation": "Falso. Um diff entre dois commits ignora o disco. Pode haver edições não registradas mesmo com esse diff vazio. Para conferir o disco, use `git status` ou `git diff`."
     },
     {
       "id": "git.entregar.q07",
@@ -88,7 +88,7 @@
           "--quiet"
         ]
       ],
-      "explanation": "--exit-code devolve zero sem diferenças e um quando há diferenças. --quiet também ativa essa convenção e omite o patch.",
+      "explanation": "Com `--exit-code`, o `git diff` devolve o código `0` quando não há diferenças e `1` quando há. `--quiet` também usa essa convenção e não mostra o diff.",
       "caseInsensitive": false
     },
     {
@@ -103,7 +103,7 @@
         "git diff origin/main -- README.md"
       ],
       "answer": 2,
-      "explanation": "Com uma só referência, diff compara essa versão com a cópia de trabalho."
+      "explanation": "Com um commit só, `git diff origin/main` compara esse commit com o **disco** e, por isso, encontra o rascunho. `git diff HEAD origin/main` compara dois commits e ignora o disco."
     },
     {
       "id": "git.entregar.q09",
@@ -117,7 +117,7 @@
         "Todo commit futuro em main"
       ],
       "answer": 1,
-      "explanation": "A tag permanece apontando para a versão escolhida."
+      "explanation": "A tag `v1.0` marca uma versão específica do guia. Ela fica para sempre no mesmo commit, mesmo que a branch avance."
     },
     {
       "id": "git.entregar.q10",
@@ -126,7 +126,7 @@
       "difficulty": 2,
       "prompt": "Criar uma tag local já faz outro clone recebê-la pela rede.",
       "answer": false,
-      "explanation": "O remoto precisa receber a referência antes de outro clone buscá-la."
+      "explanation": "Falso. Tags criadas no seu clone só chegam ao remoto quando você as envia, com `git push origin v1.0`. Só depois outros clones conseguem buscá-las."
     },
     {
       "id": "git.entregar.q11",
@@ -141,7 +141,7 @@
           "--annotate"
         ]
       ],
-      "explanation": "A opção cria o objeto anotado explicitamente.",
+      "explanation": "`git tag -a` cria uma tag **anotada**, que guarda autor, data e mensagem. `--annotate` é a forma longa da mesma opção.",
       "caseInsensitive": false
     },
     {
@@ -156,7 +156,7 @@
         "git log v1.0"
       ],
       "answer": 0,
-      "explanation": "A referência nomeada é enviada ao remoto."
+      "explanation": "`git push origin v1.0` envia só a tag indicada. O `git push` comum não envia tags."
     },
     {
       "id": "git.entregar.q13",
@@ -170,7 +170,7 @@
         "HEAD no commit marcado"
       ],
       "answer": 2,
-      "explanation": "A tag escolhe o commit que será extraído."
+      "explanation": "Clonar com `--branch v1.0` deixa o HEAD do clone no commit marcado pela tag, em estado de HEAD destacado. Nada é enviado ao remoto."
     },
     {
       "id": "git.entregar.q14",
@@ -179,7 +179,7 @@
       "difficulty": 2,
       "prompt": "Um arquivo criado apenas no computador do autor aparece no clone limpo de v1.0.",
       "answer": false,
-      "explanation": "O clone recebe o conteúdo registrado e alcançável pelo remoto."
+      "explanation": "Falso. O clone recebe só o que foi registrado e publicado no remoto. Um arquivo que existe apenas no computador do autor não aparece."
     },
     {
       "id": "git.entregar.q15",
@@ -194,7 +194,7 @@
           "v1.0"
         ]
       ],
-      "explanation": "No clone recém-criado, HEAD e v1.0 identificam a mesma fotografia.",
+      "explanation": "No clone recém-criado a partir da tag, `HEAD` e `v1.0` apontam para o mesmo commit. As duas formas mostram o guia entregue.",
       "caseInsensitive": false
     },
     {
@@ -209,7 +209,7 @@
         "Usar o nome de usuário do avaliador"
       ],
       "answer": 1,
-      "explanation": "Metadados podem variar mesmo quando o aprendizado e o conteúdo coincidem."
+      "explanation": "Os hashes mudam porque autor e data entram no cálculo. O que importa é comparar o conteúdo do guia, as relações entre os commits e a tag, e não a data nem o nome de usuário."
     }
   ]
 }

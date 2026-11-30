@@ -4,49 +4,49 @@
       "id": "git.historico.f01",
       "lesson": "identificar-o-repositorio",
       "front": "O que existe logo após git init em pasta vazia?",
-      "back": "Metadados locais e uma branch inicial ainda sem commit."
+      "back": "Uma pasta `.git` com os metadados do repositório e uma branch inicial (por exemplo, `main`) ainda sem nenhum commit."
     },
     {
       "id": "git.historico.f02",
       "lesson": "identificar-o-repositorio",
       "front": "Onde --local grava a identidade?",
-      "back": "Na configuração do repositório atual."
+      "back": "Na configuração do repositório atual, dentro da pasta `.git`. Para valer em todos os repositórios do computador, usa-se `--global`."
     },
     {
       "id": "git.historico.f03",
       "lesson": "inspecionar-o-status",
       "front": "Que coluna mostra o arquivo rastreado editado e ainda não preparado?",
-      "back": "A segunda coluna do status curto."
+      "back": "A segunda coluna do `git status --short`: ` M arquivo` (com um espaço antes do M)."
     },
     {
       "id": "git.historico.f04",
       "lesson": "inspecionar-o-status",
       "front": "Como reconhecer que o laboratório começa limpo?",
-      "back": "git status --short termina sem listar arquivos."
+      "back": "`git status --short` não lista nenhum arquivo, e o `git status` completo diz `nothing to commit, working tree clean`."
     },
     {
       "id": "git.historico.f05",
       "lesson": "selecionar-alteracoes",
       "front": "Qual é a função do índice?",
-      "back": "Montar o conteúdo que será registrado no próximo commit."
+      "back": "Montar o conteúdo do próximo commit. Com `git add`, você escolhe arquivo por arquivo o que vai entrar."
     },
     {
       "id": "git.historico.f06",
       "lesson": "selecionar-alteracoes",
       "front": "Como incluir a edição feita após o primeiro add?",
-      "back": "Rode git add novamente para o caminho editado."
+      "back": "Rode `git add` de novo para o arquivo. O índice guarda o conteúdo do momento do último `git add`."
     },
     {
       "id": "git.historico.f07",
       "lesson": "criar-e-inspecionar-um-commit",
       "front": "O que HEAD indica quando você trabalha em uma branch?",
-      "back": "O commit atual apontado por essa branch."
+      "back": "Aponta para a branch em que você está e, por meio dela, para o commit atual: a ponta dessa branch."
     },
     {
       "id": "git.historico.f08",
       "lesson": "criar-e-inspecionar-um-commit",
       "front": "Por que separar glossário e instrução em dois commits?",
-      "back": "Cada intenção pode ser inspecionada e recuperada isoladamente."
+      "back": "Cada commit fica com um objetivo só. Assim, cada mudança pode ser entendida, consultada e, se preciso, desfeita isoladamente."
     }
   ]
 }

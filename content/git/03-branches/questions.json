@@ -12,7 +12,7 @@
         "git log sumario"
       ],
       "answer": 0,
-      "explanation": "switch -c cria e seleciona a referência."
+      "explanation": "`git switch -c sumario` cria a branch `sumario` a partir do commit atual e já passa a trabalhar nela. `git branch --show-current` só mostra a branch atual, e `git log sumario` lista commits."
     },
     {
       "id": "git.branches.q02",
@@ -21,7 +21,7 @@
       "difficulty": 2,
       "prompt": "Criar uma branch duplica imediatamente todos os commits existentes.",
       "answer": false,
-      "explanation": "A nova referência pode apontar para o mesmo objeto."
+      "explanation": "Falso. Uma branch é só uma etiqueta que aponta para um commit. A branch nova começa apontando para o mesmo commit da atual; nada é copiado. Por isso, criar branches é instantâneo."
     },
     {
       "id": "git.branches.q03",
@@ -35,7 +35,7 @@
           "-c"
         ]
       ],
-      "explanation": "A opção -c cria a nova branch.",
+      "explanation": "No `git switch`, a opção `-c` (de *create*) cria a branch antes de trocar para ela.",
       "caseInsensitive": false
     },
     {
@@ -50,7 +50,7 @@
         "git switch -c revisao main"
       ],
       "answer": 2,
-      "explanation": "O último argumento escolhe o ponto inicial."
+      "explanation": "Em `git switch -c revisao main`, o último argumento é o ponto de partida: a branch `revisao` nasce no commit de `main`, não importa em qual branch você esteja."
     },
     {
       "id": "git.branches.q05",
@@ -64,7 +64,7 @@
         "Ele vira remoto"
       ],
       "answer": 1,
-      "explanation": "A cópia passa a representar main."
+      "explanation": "Ao trocar para `main`, o Git deixa a pasta igual à versão de `main`. Como o `editor.txt` não existe nela, ele sai do diretório de trabalho. O arquivo continua guardado nos commits da branch `docs` e volta quando você trocar para ela."
     },
     {
       "id": "git.branches.q06",
@@ -73,7 +73,7 @@
       "difficulty": 2,
       "prompt": "git show docs:editor.txt permite consultar a outra versão estando em main.",
       "answer": true,
-      "explanation": "A referência e o caminho identificam o objeto a mostrar."
+      "explanation": "Verdadeiro. A forma `branch:arquivo` mostra o arquivo como está em outra branch, sem trocar de branch e sem alterar a pasta."
     },
     {
       "id": "git.branches.q07",
@@ -88,7 +88,7 @@
           "checkout"
         ]
       ],
-      "explanation": "switch ou checkout aceita o nome da branch existente nesta situação.",
+      "explanation": "`git switch docs` troca para a branch `docs`, que já existe. O comando antigo `git checkout docs` faz o mesmo e também é aceito.",
       "caseInsensitive": false
     },
     {
@@ -103,7 +103,7 @@
         "git log --all"
       ],
       "answer": 0,
-      "explanation": "O comando imprime o nome da referência ativa."
+      "explanation": "`git branch --show-current` mostra só o nome da branch atual. Os arquivos da pasta não são uma forma segura de saber em qual branch você está."
     },
     {
       "id": "git.branches.q09",
@@ -117,7 +117,7 @@
         "main"
       ],
       "answer": 2,
-      "explanation": "A branch atual recebe o resultado de merge."
+      "explanation": "A branch em que você está é a que **recebe** o merge. Para levar o trabalho de `docs` para `main`, troque para `main` e rode `git merge docs`."
     },
     {
       "id": "git.branches.q10",
@@ -126,7 +126,7 @@
       "difficulty": 2,
       "prompt": "Um fast-forward precisa criar um commit novo de integração.",
       "answer": false,
-      "explanation": "O Git pode apenas avançar a referência até a ponta existente."
+      "explanation": "Falso. No avanço rápido (*fast-forward*), a branch que recebe só avança a etiqueta até o commit da outra branch. Nenhum commit novo é criado."
     },
     {
       "id": "git.branches.q11",
@@ -140,7 +140,7 @@
           "--ff-only"
         ]
       ],
-      "explanation": "A opção recusa histórias que necessitem de um merge real.",
+      "explanation": "`git merge --ff-only docs` integra só se for possível avançar rapidamente. Se as branches tiverem divergido, ele recusa sem mudar nada.",
       "caseInsensitive": false
     },
     {
@@ -155,7 +155,7 @@
         "O editor foi apagado"
       ],
       "answer": 1,
-      "explanation": "A diferença de conjuntos não contém commits."
+      "explanation": "`main..docs` lista os commits de `docs` que ainda não estão em `main`. Lista vazia significa que a `main` já tem todos os commits de `docs`. A branch `docs` continua existindo."
     },
     {
       "id": "git.branches.q13",
@@ -169,7 +169,7 @@
         "A "
       ],
       "answer": 0,
-      "explanation": "As duas branches modificaram o mesmo arquivo e ele ficou sem resolução."
+      "explanation": "`UU` (*unmerged*) indica um arquivo em conflito: as duas branches modificaram o mesmo trecho, e ele espera a sua decisão. `??` é arquivo não rastreado, e `A ` é arquivo novo preparado."
     },
     {
       "id": "git.branches.q14",
@@ -178,7 +178,7 @@
       "difficulty": 2,
       "prompt": "É suficiente apagar os marcadores e deixar de preparar o arquivo resolvido.",
       "answer": false,
-      "explanation": "git add registra o resultado escolhido para o caminho."
+      "explanation": "Falso. Depois de editar o arquivo e apagar os marcadores, rode `git add arquivo` para avisar ao Git que o conflito foi resolvido. Só então o `git commit` conclui o merge."
     },
     {
       "id": "git.branches.q15",
@@ -193,7 +193,7 @@
           "stage"
         ]
       ],
-      "explanation": "A operação substitui as entradas em conflito pelo arquivo resolvido.",
+      "explanation": "`git add README.md` marca o conflito do arquivo como resolvido, colocando a versão editada no índice. `git stage` é um sinônimo.",
       "caseInsensitive": false
     },
     {
@@ -208,7 +208,7 @@
         "Inspecionar os hashes pais com %P"
       ],
       "answer": 2,
-      "explanation": "Os dois pais representam as duas pontas integradas."
+      "explanation": "Um commit de merge tem **dois pais**: a ponta de cada branch integrada. `git log -1 --format=%P` mostra os hashes dos pais. Contar arquivos ou ler o nome da branch não comprova isso."
     }
   ]
 }
