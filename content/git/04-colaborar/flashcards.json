@@ -4,49 +4,49 @@
       "id": "git.colaborar.f01",
       "lesson": "clonar-o-remoto-de-estudo",
       "front": "Como executar uma consulta Git em outra pasta?",
-      "back": "Passe -C pasta antes do subcomando."
+      "back": "Passe `-C pasta` antes do subcomando, por exemplo `git -C ../leitura status`. O Git age como se você estivesse naquela pasta."
     },
     {
       "id": "git.colaborar.f02",
       "lesson": "clonar-o-remoto-de-estudo",
       "front": "O que caracteriza o repositório bare do kit?",
-      "back": "Ele guarda o histórico compartilhado sem a árvore de trabalho habitual."
+      "back": "Ele guarda só o histórico compartilhado, sem diretório de trabalho, como um servidor. No laboratório, `central.git` faz o papel do GitHub."
     },
     {
       "id": "git.colaborar.f03",
       "lesson": "buscar-referencias",
       "front": "O que é origin/main neste clone?",
-      "back": "Uma referência local que acompanha a branch main conhecida do remoto."
+      "back": "A última posição **conhecida** da `main` do remoto, guardada no seu clone. Ela só se atualiza com `git fetch` (ou `git pull`)."
     },
     {
       "id": "git.colaborar.f04",
       "lesson": "buscar-referencias",
       "front": "Quando a nova linha aparece no README desta cópia?",
-      "back": "Depois que a mudança é integrada à branch local."
+      "back": "Só depois que a mudança é integrada à sua branch, por exemplo com `git merge --ff-only origin/main`. O `git fetch` sozinho não altera os arquivos."
     },
     {
       "id": "git.colaborar.f05",
       "lesson": "enviar-uma-branch",
       "front": "O que mostrar com git branch -vv?",
-      "back": "Branches locais com commits e informações de acompanhamento quando configuradas."
+      "back": "As branches locais, cada uma com o último commit e, entre colchetes, a branch do remoto que ela acompanha, quando configurada (por exemplo, com `git push -u`)."
     },
     {
       "id": "git.colaborar.f06",
       "lesson": "enviar-uma-branch",
       "front": "Que ação torna a proposta disponível para o colega buscar?",
-      "back": "Publicar a branch no mesmo remoto."
+      "back": "Enviar a branch ao remoto que o time usa, com `git push`. Depois, a colega a recebe com `git fetch`."
     },
     {
       "id": "git.colaborar.f07",
       "lesson": "abrir-e-revisar-um-pull-request",
       "front": "Onde revisar o patch no pull request?",
-      "back": "Na aba Files changed."
+      "back": "Na aba **Files changed** do pull request, onde também dá para comentar linha por linha."
     },
     {
       "id": "git.colaborar.f08",
       "lesson": "abrir-e-revisar-um-pull-request",
       "front": "Para que serve a descrição de uma proposta?",
-      "back": "Registrar o problema, a intenção da solução e a forma de verificar."
+      "back": "Explicar o problema, a intenção da solução e como verificar a mudança, para orientar quem vai revisar."
     }
   ]
 }

@@ -12,7 +12,7 @@
         "README.md"
       ],
       "answer": 1,
-      "explanation": "git init cria .git na raiz selecionada."
+      "explanation": "O `git init` cria a pasta escondida `.git` na raiz do repositório. É nela que o Git guarda o histórico e as configurações. `textos` é só uma subpasta do projeto, e `README.md` é um arquivo comum do diretório de trabalho."
     },
     {
       "id": "git.historico.q02",
@@ -21,7 +21,7 @@
       "difficulty": 2,
       "prompt": "É preciso criar uma conta no GitHub antes de executar git init.",
       "answer": false,
-      "explanation": "O repositório e a identidade são locais."
+      "explanation": "Falso. O Git funciona no seu computador, sem internet e sem conta. O `git init` e a identidade configurada com `git config` são locais. A conta no GitHub só é necessária para publicar o repositório nesse serviço."
     },
     {
       "id": "git.historico.q03",
@@ -35,7 +35,7 @@
           "init"
         ]
       ],
-      "explanation": "A opção -b escolhe a branch inicial.",
+      "explanation": "`git init` transforma a pasta atual num repositório, criando a pasta `.git`. A opção `-b main` dá o nome `main` à branch inicial.",
       "caseInsensitive": false
     },
     {
@@ -50,7 +50,7 @@
         "git config --get user.name"
       ],
       "answer": 0,
-      "explanation": "A consulta sobe até a raiz associada aos metadados."
+      "explanation": "`git rev-parse --show-toplevel` mostra a raiz do repositório. De uma subpasta, o Git sobe pelos diretórios até encontrar a pasta `.git`. `git init textos` criaria outro repositório, e `git config --get user.name` só mostra o nome de autoria."
     },
     {
       "id": "git.historico.q05",
@@ -64,7 +64,7 @@
         "O arquivo ainda não está rastreado"
       ],
       "answer": 2,
-      "explanation": "O marcador identifica um caminho novo fora do índice."
+      "explanation": "`??` é o marcador de arquivo **não rastreado**: um arquivo novo, que o Git nunca registrou nem preparou. Ele só entra num commit depois de um `git add`."
     },
     {
       "id": "git.historico.q06",
@@ -73,7 +73,7 @@
       "difficulty": 2,
       "prompt": "git status registra um novo commit a cada consulta.",
       "answer": false,
-      "explanation": "É uma consulta ao estado das alterações."
+      "explanation": "Falso. O `git status` só **consulta** o estado dos arquivos: o que mudou, o que está preparado e o que é novo. Ele nunca altera arquivos nem cria commits; quem cria commits é o `git commit`."
     },
     {
       "id": "git.historico.q07",
@@ -87,7 +87,7 @@
           "status"
         ]
       ],
-      "explanation": "A opção --short compacta as informações do status.",
+      "explanation": "`git status --short` mostra o status na forma curta, com uma linha por arquivo e duas colunas de símbolos antes do nome.",
       "caseInsensitive": false
     },
     {
@@ -102,7 +102,7 @@
         "O conteúdo foi apagado"
       ],
       "answer": 1,
-      "explanation": "A primeira coluna mostra a diferença entre o índice e HEAD."
+      "explanation": "No status curto, a primeira coluna compara o índice com o último commit. `A` nessa coluna significa um arquivo novo **adicionado ao índice**: ele está preparado e vai entrar no próximo commit. Nada saiu do seu computador."
     },
     {
       "id": "git.historico.q09",
@@ -116,7 +116,7 @@
         "git status README.md"
       ],
       "answer": 0,
-      "explanation": "Um caminho explícito limita a seleção do add."
+      "explanation": "`git add README.md` prepara só o arquivo indicado. `git add .` prepararia tudo o que mudou na pasta, e `git status` só consulta."
     },
     {
       "id": "git.historico.q10",
@@ -125,7 +125,7 @@
       "difficulty": 2,
       "prompt": "Um novo salvamento depois de git add atualiza automaticamente o índice.",
       "answer": false,
-      "explanation": "O índice guarda a versão escolhida no instante do add."
+      "explanation": "Falso. O `git add` copia o conteúdo do arquivo **naquele momento** para o índice. Se você editar o arquivo depois, a edição nova fica só no disco (o status mostra `MM`). Para incluí-la, rode `git add` de novo."
     },
     {
       "id": "git.historico.q11",
@@ -140,7 +140,7 @@
           "stage"
         ]
       ],
-      "explanation": "add registra o conteúdo atual desse caminho no índice.",
+      "explanation": "`git add arquivo` coloca o conteúdo atual do arquivo no índice, preparando-o para o próximo commit. `git stage` é um sinônimo, menos usado.",
       "caseInsensitive": false
     },
     {
@@ -155,7 +155,7 @@
         "git diff --cached --name-only"
       ],
       "answer": 2,
-      "explanation": "--cached compara o índice com o commit atual."
+      "explanation": "`git diff --cached --name-only` lista os arquivos com mudanças preparadas: o `--cached` compara o índice com o último commit, e o `--name-only` mostra só os nomes. `git branch` lista branches, e `git remote -v` lista os remotos, cópias do repositório em outro lugar (assunto do módulo 4)."
     },
     {
       "id": "git.historico.q13",
@@ -169,7 +169,7 @@
         "A última versão no GitHub"
       ],
       "answer": 1,
-      "explanation": "Cada entrada do índice compõe a fotografia do commit."
+      "explanation": "O `git commit` registra o que está no **índice**. Arquivos não rastreados e edições não preparadas ficam de fora. O GitHub não participa: o commit é criado no seu computador."
     },
     {
       "id": "git.historico.q14",
@@ -178,7 +178,7 @@
       "difficulty": 2,
       "prompt": "Duas pessoas podem reproduzir os exercícios e obter hashes diferentes.",
       "answer": true,
-      "explanation": "Metadados como autoria e data também entram no objeto."
+      "explanation": "Verdadeiro. O hash é calculado a partir de tudo o que o commit contém, inclusive a data e a hora. Como cada pessoa cria os commits em momentos diferentes, os hashes quase sempre saem diferentes, mesmo repetindo os mesmos comandos."
     },
     {
       "id": "git.historico.q15",
@@ -192,7 +192,7 @@
           "commit"
         ]
       ],
-      "explanation": "commit cria um objeto com a fotografia preparada.",
+      "explanation": "`git commit -m \"mensagem\"` cria um commit com o conteúdo do índice e a mensagem informada. Sem o `-m`, o Git abre um editor para você escrever a mensagem.",
       "caseInsensitive": false
     },
     {
@@ -207,7 +207,7 @@
         "git remote"
       ],
       "answer": 0,
-      "explanation": "show apresenta o commit e sua alteração."
+      "explanation": "`git show HEAD` mostra o commit atual: autor, data, mensagem e o diff da mudança. `git config --list` mostra configurações, e `git remote` lista os remotos (assunto do módulo 4)."
     }
   ]
 }

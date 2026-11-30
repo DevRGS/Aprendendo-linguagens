@@ -4,49 +4,49 @@
       "id": "git.branches.f01",
       "lesson": "criar-uma-branch",
       "front": "O que avança ao registrar um commit em sumario?",
-      "back": "A referência sumario, que está ativa."
+      "back": "Só a etiqueta da branch `sumario`, que está ativa. As outras branches ficam onde estavam."
     },
     {
       "id": "git.branches.f02",
       "lesson": "criar-uma-branch",
       "front": "Como listar os caminhos de uma fotografia sem alternar de branch?",
-      "back": "git ls-tree --name-only e o nome da referência."
+      "back": "Com `git ls-tree --name-only nome-da-branch`, por exemplo `git ls-tree --name-only main`."
     },
     {
       "id": "git.branches.f03",
       "lesson": "alternar-entre-versoes",
       "front": "Por que conferir git status antes da troca?",
-      "back": "Alterações locais podem acompanhar a troca ou impedir uma sobrescrita."
+      "back": "Edições pendentes podem ir junto para a outra branch ou impedir a troca, para não serem sobrescritas. Com a pasta limpa, a troca é previsível."
     },
     {
       "id": "git.branches.f04",
       "lesson": "alternar-entre-versoes",
       "front": "Como ver arquivos rastreados no índice?",
-      "back": "Com git ls-files."
+      "back": "Com `git ls-files`, que lista os arquivos que estão no índice, isto é, os arquivos rastreados da versão atual."
     },
     {
       "id": "git.branches.f05",
       "lesson": "integrar-mudancas",
       "front": "Como pré-visualizar os commits exclusivos da proposta?",
-      "back": "git log main..docs."
+      "back": "Com `git log --oneline main..docs`, que lista os commits de `docs` que ainda não estão em `main`."
     },
     {
       "id": "git.branches.f06",
       "lesson": "integrar-mudancas",
       "front": "O que permite o avanço rápido?",
-      "back": "A ponta da receptora é ancestral da ponta que se quer integrar."
+      "back": "O commit da branch que recebe ser um ancestral do commit da outra branch: ela só precisa avançar a etiqueta, sem criar commit de merge."
     },
     {
       "id": "git.branches.f07",
       "lesson": "resolver-conflito-de-texto",
       "front": "Qual é o papel dos marcadores de conflito?",
-      "back": "Delimitar as versões que precisam de uma decisão."
+      "back": "Delimitar, dentro do arquivo, as duas versões do trecho em conflito: `<<<<<<<` (a sua), `=======` (divisão) e `>>>>>>>` (a que chegou). Eles precisam ser apagados na resolução."
     },
     {
       "id": "git.branches.f08",
       "lesson": "resolver-conflito-de-texto",
       "front": "Como reconhecer a versão recebida no índice durante o merge desta aula?",
-      "back": "git show :3:README.md mostra o terceiro estágio."
+      "back": "Com `git show :3:README.md`: durante o conflito, a posição 3 do índice guarda a versão da branch que está chegando, e a posição 2, a sua."
     }
   ]
 }
