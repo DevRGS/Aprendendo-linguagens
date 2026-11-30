@@ -52,9 +52,27 @@ jobs:
       - name: Executar exemplos e casos de borda
         run: python tools/python-course.py run
 
-  publicar:
+  # A montagem e a publicação ficam em jobs separados, como no modelo oficial do GitHub Pages.
+  # No mesmo job, o deploy-pages às vezes consultava a API antes de o artefato recém-enviado aparecer.
+  montar:
     if: github.event_name != 'pull_request'
     needs: [testes, python]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Montar a pasta do site
+        run: |
+          mkdir _site
+          cp -r index.html .nojekyll css js content _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publicar:
+    if: github.event_name != 'pull_request'
+    needs: montar
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -64,14 +82,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Montar a pasta do site
-        run: |
-          mkdir _site
-          cp -r index.html .nojekyll css js content _site/
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
